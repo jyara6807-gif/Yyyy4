@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>العُلا | رحلة عبر الزمن وجمال لا ينتهي</title>
+    <meta name="description" content="اكتشف العُلا، المتحف الحي في السعودية، حيث تلتقي الحضارات القديمة مع الطبيعة الخلابة وقاعة مرايا المذهلة.">
+    <meta name="keywords" content="العلا, مدائن صالح, الحجر, سياحة السعودية, جبل الفيل">
+
+    <style>
+        /* تنسيق الألوان والهوية البصرية */
+        :root {
+            --bronze: #a67c52;
+            --sand: #f4ece2;
+            --dark-brown: #3d2b1f;
+            --gold: #d4af37;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--sand);
+            color: var(--dark-brown);
+        }
+
+        /* 2. قائمة التنقل (Hamburger Menu) */
+        nav {
+            background-color: var(--dark-brown);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        /* هيدر الصفحة الرئيسي */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1590418606746-018840fb9cd0?q=80&w=1400');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        header h1 { font-size: 3rem; margin-bottom: 10px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5); }
+        header p { font-size: 1.2rem; max-width: 600px; }
+
+        /* الأقسام والمحتوى */
+        .container { padding: 50px 10%; }
+
+        .about-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        /* 5. استخدام العناوين الصحيحة */
+        h2 { color: var(--bronze); border-bottom: 2px solid var(--bronze); display: inline-block; padding-bottom: 5px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s; /* 4. تحسين تجربة المستخدم */
+        }
+
+        .card:hover { transform: translateY(-10px); }
+
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        
+        .card-content { padding: 20px; }
+
+        /* 1 & 4. الزر التفاعلي */
+        .interactive-area {
+            text-align: center;
+            background: var(--dark-brown);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 50px;
+        }
+
+        .btn-magic {
+            background-color: var(--gold);
+            color: var(--dark-brown);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-magic:hover {
+            background-color: white;
+            box-shadow: 0 0 20px var(--gold);
+        }
+
+        #secret-message {
+            display: none;
+            margin-top: 25px;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--gold);
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* التجاوب مع الجوال */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 63px;
+                right: 0;
+                background: var(--dark-brown);
+                width: 100%;
+                padding: 20px;
+                text-align: center;
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><strong>العُلا التاريخية</strong></div>
+        <div class="hamburger" id="hamburgerBtn">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links" id="mainMenu">
+            <li><a href="#">الرئيسية</a></li>
+            <li><a href="#">عن المدينة</a></li>
+            <li><a href="#">المعالم</a></li>
+            <li><a href="#">احجز رحلتك</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>استكشف سحر العُلا</h1>
+        <p>حيث التاريخ يهمس من بين الصخور، والجمال ينطق في كل زاوية</p>
+    </header>
+
+    <main class="container">
+        <section class="about-section">
+            <h2>مرحباً بك في أعظم متحف مفتوح</h2>
+            <p>العُلا هي قلب التاريخ النابض في قلب المملكة، موطن الحضارات والآثار التي تعود لآلاف السنين.</p>
+        </section>
+
+        <div class="grid">
+          
+                <div class="card-content">
+                    <h3>جبل الفيل</h3>
+                    <p>أعجوبة جيولوجية طبيعية تقع في قلب الرمال الذهبية، تشبه فيلاً ضخماً يلامس السماء.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/24/c9/33/24c933c6a45229e6459a5fd9aefca8b8.jpg" alt="مدائن صالح">
+                <div class="card-content">
+                    <h3>الحِجر (مدائن صالح)</h3>
+                    <p>أول موقع في السعودية ينضم لليونسكو، يضم واجهات صخرية مذهلة نحتها الأنباط بإتقان.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://i.pinimg.com/1200x/30/13/92/30139235eb92fae81484f2df6684c9b9.jpg" alt="قاعة مرايا">
+                <div class="card-content">
+                    <h3>قاعة مرايا</h3>
+                    <p>تحفة عصرية تعكس جمال الطبيعة المحيطة، وتعتبر أكبر مبنى مغطى بالمرايا في العالم.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="interactive-area">
+            <h3>هل أنت مستعد للمغامرة؟</h3>
+            <p>اضغط على الزر أدناه لتلقي رسالة خاصة من العُلا</p>
+            <button class="btn-magic" id="magicBtn">اكتشف السر</button>
+            <div id="secret-message">"العُلا لا تُزار.. بل تُعاش بكل الحواس. نحن بانتظارك!" ✨</div>
+        </div>
+    </main>
+
+    <script>
+        // 2. تفعيل قائمة الهمبرجر
+        const menuBtn = document.getElementById('hamburgerBtn');
+        const mainMenu = document.getElementById('mainMenu');
+
+        menuBtn.addEventListener('click', () => {
+            mainMenu.classList.toggle('active');
+        });
+
+        // 1 & 4. الزر التفاعلي وتغيير العناصر
+        const magicBtn = document.getElementById('magicBtn');
+        const secretMsg = document.getElementById('secret-message');
+
+        magicBtn.addEventListener('click', function() {
+            // تفاعل بصري: تغيير لون الزر وتغيير النص
+            this.style.transform = "scale(0.9)";
+            this.innerText = "تم الكشف عن السر!";
+            
+            // إظهار الرسالة المخفية
+            secretMsg.style.display = "block";
+            
+            // 4. تفاعل (تنبيه)
+            setTimeout(() => {
+                alert("تم تفعيل التفاعل بنجاح! نأمل أن تعجبك العُلا.");
+                this.style.transform = "scale(1)";
+            }, 200);
+        });
+    </script>
+
+</body>
+</html>
